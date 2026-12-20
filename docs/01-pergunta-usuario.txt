@@ -1,0 +1,5 @@
+# PRINT 1 - PERGUNTA DO USUÁRIO
+# Usuário: "Me faz 10 perguntas sobre autenticação e autorização"
+# 
+# Este print mostra a pergunta inicial do usuário ao Hermes
+# Substituir com o print real quando disponível
