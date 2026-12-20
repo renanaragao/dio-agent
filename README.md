@@ -101,25 +101,93 @@ Avançado (Difícil)
 
 #### 1️⃣ Pergunta do Usuário
 
-![Pergunta do Usuário](./docs/01-pergunta-usuario.png)
+```
+Me faz 10 perguntas sobre autenticação e autorização
+```
 
-*Usuário pede: "Me faz 10 perguntas sobre autenticação e autorização"*
+*Usuário solicitando um quiz sobre autenticação e autorização*
 
 ---
 
 #### 2️⃣ Questionário do Hermes (Skill em Ação)
 
-![Questionário do Hermes](./docs/02-questionario-hermes.png)
+```
+Hermes
+Você de nível básico a avançado. Pode responder tudo de uma vez ou uma por vez 
+– e "não sei" é resposta válida, porque me ajuda a calibrar.
 
-*O Hermes apresenta as perguntas com feedback adaptativo, ajudando o estudante a aprender com cada resposta. Inclui 10 perguntas sobre autenticação, autorização, senha, cookies, sessões e muito mais.*
+1. Qual a diferença entre autenticação e autorização? Dê um exemplo em que o 
+   mesmo usuário passa na primeira e falha na segunda.
+
+2. Por que guardar um hash da senha em vez da senha em texto puro ou de uma 
+   criptografia que dá para desfazer? O que é um salt e por que ele deve ser 
+   diferente para cada usuário?
+
+3. Por que usar funções como PBKDF2, bcrypt ou Argon2 em vez de SHA-256 puro 
+   para senhas? O que o custo extra protege e o que ele não resolve?
+
+4. Qual política de senha você prefere: comprimento longo ou mistura de 
+   caracteres, maiúsculas e símbolos? Por quê? E por que checar se a senha 
+   já vazou em outros lugares ajuda?
+
+5. No login, por que muitas aplicações retornam a mesma mensagem para 
+   "usuário não existe" e "senha errada"? Que problema isso evita e qual 
+   seria um exemplo de implementação ruim?
+
+6. O que faz um cookie de sessão seguro? Explique as flags HttpOnly, Secure 
+   e SameSite e o ataque que cada uma ajuda a prevenir. Também: por que guardar 
+   um JWT no localStorage costuma ser considerado arriscado, e o que o servidor 
+   precisa verificar nesse token?
+
+7. O que é session fixation e por que regenerar o ID de sessão logo após o 
+   login reduz o risco?
+
+8. Autorização: onde a decisão precisa acontecer – no navegador, no servidor 
+   ou nos dois? Por que esconder um botão não é um controle de acesso? E quando 
+   você escolhe RBAC (cargos) em vez de ABAC (regras mais elaboradas)?
+
+9. O que é IDOR? Imagine um endpoint /pedidos/123 que devolve o pedido sem 
+   checar se ele pertence ao usuário logado. Como você corrigiria e por que a 
+   correção não pode ser apenas "esconder a lista"?
+
+10. Quais são os três tipos de fatores de autenticação e por que senha mais 
+    código por SMS nem sempre conta como dois fatores fortes? O que torna o 
+    SMS mais fraco?
+
+Quando você responder, eu comento cada uma, aponto o que está certo e o que 
+falta, e ajusto o nível das próximas.
+```
+
+*Questionário com 10 perguntas e feedback adaptativo*
 
 ---
 
 #### 3️⃣ Resposta e Feedback do Hermes
 
-![Resposta do Hermes](./docs/03-resposta-hermes.png)
+```
+Hermes
+Quase perfeito – você acertou a ideia central. Só um ajuste de precisão: 
+autenticação não é exatamente "liberar acesso", é provar quem você é, ou 
+seja, confirmar a identidade. A liberação de acesso é o resultado do 
+conjunto; quem define o que aquela identidade pode fazer é a autorização.
 
-*O agente fornece feedback detalhado, explicando cada conceito e ajustando o nível de dificuldade automaticamente.*
+Exemplo: a Ana faz login com usuário e senha, e o sistema confirma que ela é 
+a Ana. Isso é autenticação. Ela abre o próprio pedido e está autorizada a 
+fazer isso. Ela tenta apagar o pedido de outra pessoa ou entrar no painel 
+administrativo, está autenticada, mas não autorizada. Então: autenticação 
+responde "quem é?", autorização responde "o que essa identidade pode fazer?" 
+Normalmente a autenticação vem primeiro, mas ela não garante nada por si só – 
+e existe autorização sem login, como uma página pública que qualquer pessoa 
+pode ler.
+
+Com esse modelo, vamos à seguinte:
+
+2. Por que guardar um hash da senha em vez da senha em texto puro ou de uma 
+   criptografia que dá para desfazer? O que é um salt e por que ele deve ser 
+   diferente para cada usuário?
+```
+
+*Feedback detalhado com explicação de cada conceito e ajuste automático de dificuldade*
 
 ---
 
